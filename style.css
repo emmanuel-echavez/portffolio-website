@@ -207,15 +207,15 @@ p{
 }
 
 
+
+
 .typewriter p {
-    overflow: hidden; /* Ensures the content is not revealed until the animation */
-    border-right: .15em solid red; /* The typwriter cursor */
-    white-space: nowrap; /* Keeps the content on a single line */
-    margin: 0 auto; /* Gives that scrolling effect as the typing happens */
-    letter-spacing: .15em; /* Adjust as needed */
-    animation: 
-      typing 3.5s steps(50),
-      blink-caret .75s step-end infinite;
+    overflow: hidden;
+    border-right: 2px solid rgb(185, 54, 71);
+    white-space: nowrap;
+    margin: 0 auto;
+    letter-spacing: .08em;
+    animation: typing 5s 1 both, blink-caret .8s step-end infinite;
   }
 
   #portfolio {
@@ -229,7 +229,8 @@ p{
     margin-top: 50px
   }
 
-  .portfolio-list div {
+    /* Previous card styling, kept in case you want to restore it:
+    .portfolio-list div {
     padding: 40px;
     font-size: 13px;
     font-weight: 300;
@@ -237,6 +238,21 @@ p{
     transition: background 0.5s, transform 0.5s;
     outline: white;
   }
+    */
+
+    .portfolio-list > div {
+        padding: 40px;
+        font-size: 13px;
+        font-weight: 300;
+        border-radius: 12px;
+        transition: transform 250ms ease, box-shadow 250ms ease;
+    }
+
+    .portfolio-list > div:hover,
+    .portfolio-list > div:focus-within {
+        transform: translateY(-6px);
+        box-shadow: 0 12px 28px rgb(0 0 0 / 30%);
+    }
   .portfolio-list div i {
     font-size: 20px;
     color:  rgb(185, 54, 71);
@@ -266,10 +282,23 @@ p{
   }
 
   
-  /* The typing effect */
+    /* Previous typing keyframes:
+    @keyframes typing {
+        from { width: 0; }
+        to { width: 100%; }
+    }
+    */
+
+    /* Vary the typing pace and add brief pauses between phrases. */
   @keyframes typing {
-    from { width: 0 }
-    to { width: 100% }
+        0% { width: 0; animation-timing-function: steps(16, end); }
+        22% { width: 24%; animation-timing-function: steps(1, end); }
+        26% { width: 24%; animation-timing-function: steps(22, end); }
+        53% { width: 56%; animation-timing-function: steps(1, end); }
+        57% { width: 56%; animation-timing-function: steps(25, end); }
+        91% { width: 91%; animation-timing-function: steps(1, end); }
+        95% { width: 91%; animation-timing-function: steps(7, end); }
+        100% { width: 100%; }
   }
   
   /* The typewriter cursor effect */
@@ -277,3 +306,16 @@ p{
     from, to { border-color: transparent }
     50% { border-color: rgb(201, 59, 23); }
   }
+
+    @media (prefers-reduced-motion: reduce) {
+        .typewriter p {
+            width: 100%;
+            animation: none;
+            border-right: 0;
+            white-space: normal;
+        }
+
+        .portfolio-list > div {
+            transition: none;
+        }
+    }
